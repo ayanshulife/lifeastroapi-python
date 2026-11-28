@@ -23457,6 +23457,18 @@
     "type": "string",
     "required": false,
     "field": "refDate"
+   },
+   {
+    "wire": "diurnal",
+    "type": "boolean",
+    "required": false,
+    "field": "diurnal"
+   },
+   {
+    "wire": "include_all_majors",
+    "type": "boolean",
+    "required": false,
+    "field": "includeAllMajors"
    }
   ],
   "params": [
@@ -23478,6 +23490,26 @@
     "kind": "scalar",
     "wires": [
      "ref_date"
+    ]
+   },
+   {
+    "name": "diurnal",
+    "node": "diurnal",
+    "type": "bool",
+    "required": false,
+    "kind": "scalar",
+    "wires": [
+     "diurnal"
+    ]
+   },
+   {
+    "name": "include_all_majors",
+    "node": "includeAllMajors",
+    "type": "bool",
+    "required": false,
+    "kind": "scalar",
+    "wires": [
+     "include_all_majors"
     ]
    }
   ]
@@ -29344,6 +29376,12 @@
     "type": "string",
     "required": false,
     "field": "refDate"
+   },
+   {
+    "wire": "include_all_l1",
+    "type": "boolean",
+    "required": false,
+    "field": "includeAllL1"
    }
   ],
   "params": [
@@ -29375,6 +29413,16 @@
     "kind": "scalar",
     "wires": [
      "ref_date"
+    ]
+   },
+   {
+    "name": "include_all_l1",
+    "node": "includeAllL1",
+    "type": "bool",
+    "required": false,
+    "kind": "scalar",
+    "wires": [
+     "include_all_l1"
     ]
    }
   ]
@@ -29404,6 +29452,18 @@
     "type": "string",
     "required": true,
     "field": "lotSign"
+   },
+   {
+    "wire": "include_all_l1",
+    "type": "boolean",
+    "required": false,
+    "field": "includeAllL1"
+   },
+   {
+    "wire": "fortune_sign",
+    "type": "string",
+    "required": false,
+    "field": "fortuneSign"
    }
   ],
   "params": [
@@ -29435,6 +29495,26 @@
     "kind": "scalar",
     "wires": [
      "lot_sign"
+    ]
+   },
+   {
+    "name": "include_all_l1",
+    "node": "includeAllL1",
+    "type": "bool",
+    "required": false,
+    "kind": "scalar",
+    "wires": [
+     "include_all_l1"
+    ]
+   },
+   {
+    "name": "fortune_sign",
+    "node": "fortuneSign",
+    "type": "str",
+    "required": false,
+    "kind": "scalar",
+    "wires": [
+     "fortune_sign"
     ]
    }
   ]

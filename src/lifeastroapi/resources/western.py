@@ -5259,6 +5259,7 @@ class WesternZodiacalReleasing:
         birth_date: str,
         lot_sign: str,
         ref_date: str | None = None,
+        include_all_l1: bool | None = None,
         request_options: RequestOptions | None = None,
     ) -> Any:
         """Zodiacal Releasing periods from the Lot of Fortune.
@@ -5271,6 +5272,7 @@ class WesternZodiacalReleasing:
         put(_q, "birth_date", birth_date)
         put(_q, "lot_sign", lot_sign)
         put(_q, "ref_date", ref_date)
+        put(_q, "include_all_l1", include_all_l1)
         return self._c.request(
             "/v1/western/zodiacal-releasing/fortune", _q, request_options=request_options
         )
@@ -5281,6 +5283,8 @@ class WesternZodiacalReleasing:
         birth_date: str,
         lot_sign: str,
         ref_date: str | None = None,
+        include_all_l1: bool | None = None,
+        fortune_sign: str | None = None,
         request_options: RequestOptions | None = None,
     ) -> Any:
         """Compute Zodiacal Releasing from the Lot of Spirit — indicates career and achievement
@@ -5294,6 +5298,8 @@ class WesternZodiacalReleasing:
         put(_q, "birth_date", birth_date)
         put(_q, "ref_date", ref_date)
         put(_q, "lot_sign", lot_sign)
+        put(_q, "include_all_l1", include_all_l1)
+        put(_q, "fortune_sign", fortune_sign)
         return self._c.request(
             "/v1/western/zodiacal-releasing/spirit", _q, request_options=request_options
         )
@@ -5311,6 +5317,7 @@ class AsyncWesternZodiacalReleasing:
         birth_date: str,
         lot_sign: str,
         ref_date: str | None = None,
+        include_all_l1: bool | None = None,
         request_options: RequestOptions | None = None,
     ) -> Any:
         """Zodiacal Releasing periods from the Lot of Fortune.
@@ -5323,6 +5330,7 @@ class AsyncWesternZodiacalReleasing:
         put(_q, "birth_date", birth_date)
         put(_q, "lot_sign", lot_sign)
         put(_q, "ref_date", ref_date)
+        put(_q, "include_all_l1", include_all_l1)
         return await self._c.request(
             "/v1/western/zodiacal-releasing/fortune", _q, request_options=request_options
         )
@@ -5333,6 +5341,8 @@ class AsyncWesternZodiacalReleasing:
         birth_date: str,
         lot_sign: str,
         ref_date: str | None = None,
+        include_all_l1: bool | None = None,
+        fortune_sign: str | None = None,
         request_options: RequestOptions | None = None,
     ) -> Any:
         """Compute Zodiacal Releasing from the Lot of Spirit — indicates career and achievement
@@ -5346,6 +5356,8 @@ class AsyncWesternZodiacalReleasing:
         put(_q, "birth_date", birth_date)
         put(_q, "ref_date", ref_date)
         put(_q, "lot_sign", lot_sign)
+        put(_q, "include_all_l1", include_all_l1)
+        put(_q, "fortune_sign", fortune_sign)
         return await self._c.request(
             "/v1/western/zodiacal-releasing/spirit", _q, request_options=request_options
         )
@@ -5405,9 +5417,12 @@ class Western:
         *,
         birth_date: str,
         ref_date: str | None = None,
+        diurnal: bool | None = None,
+        include_all_majors: bool | None = None,
         request_options: RequestOptions | None = None,
     ) -> Any:
-        """Firdaria planetary periods (Persian time-lord cycle).
+        """Firdaria planetary periods (Persian time-lord cycle). Day births start with the Sun,
+        night births with the Moon: pass diurnal=false for a night birth.
 
         Cost: 20 credits per call.
 
@@ -5416,6 +5431,8 @@ class Western:
         _q: QueryParams = {}
         put(_q, "birth_date", birth_date)
         put(_q, "ref_date", ref_date)
+        put(_q, "diurnal", diurnal)
+        put(_q, "include_all_majors", include_all_majors)
         return self._c.request("/v1/western/firdaria", _q, request_options=request_options)
 
     def ingresses(
@@ -5514,9 +5531,12 @@ class AsyncWestern:
         *,
         birth_date: str,
         ref_date: str | None = None,
+        diurnal: bool | None = None,
+        include_all_majors: bool | None = None,
         request_options: RequestOptions | None = None,
     ) -> Any:
-        """Firdaria planetary periods (Persian time-lord cycle).
+        """Firdaria planetary periods (Persian time-lord cycle). Day births start with the Sun,
+        night births with the Moon: pass diurnal=false for a night birth.
 
         Cost: 20 credits per call.
 
@@ -5525,6 +5545,8 @@ class AsyncWestern:
         _q: QueryParams = {}
         put(_q, "birth_date", birth_date)
         put(_q, "ref_date", ref_date)
+        put(_q, "diurnal", diurnal)
+        put(_q, "include_all_majors", include_all_majors)
         return await self._c.request("/v1/western/firdaria", _q, request_options=request_options)
 
     async def ingresses(
