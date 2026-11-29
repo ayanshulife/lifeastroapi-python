@@ -201,6 +201,21 @@ const EDGE_CASES = [
   ["renderKundliDetailedHtml", { Planets: [{}, null] }],
   ["renderDashaAnalysisHtml", { AllMahadashas: [null] }],
   ["renderHoroscopeHtml", { slow_movers: [null] }],
+  // Chart symbols (* retro, ^ combust, □ vargottama, ↑ exalted, ↓ debilitated) in D1 and a varga chart.
+  // No Locale, so the print tests' example() (the last plain case of a language) never picks it.
+  ["renderKundliBrihadHtml", {
+    Ascendant: { sign: "Leo" },
+    Planets: [
+      { name: "Jupiter", house_num: 9, retro: true, vargottama: true },
+      { name: "Mercury", house_num: 4, combust: true, dignity: "exalted" },
+      { name: "Saturn", house_num: 7, retro: true, combust: true, vargottama: true, dignity: "debilitated" },
+      { name: "Venus", house_num: 4, combust: 0, vargottama: "", dignity: "own_sign" },
+    ],
+    DivisionalCharts: [
+      { varga: "D9", lagna_sign: "Leo", planets: [{ name: "Jupiter", house: 9, retro: true, vargottama: true, dignity: "exalted" }, { name: "Sun", house: 1, combust: 1, dignity: 5 }] },
+      { varga: "D10", lagna_sign: "Aries", planets: [{ name: "Moon", house: 2, dignity: "debilitated", vargottama: "<b>" }] },
+    ],
+  }],
 ];
 const LOCALES = ["en", "hi", "mr", "te", "ta", "kn", "ml", "gu", "bn", "pa"];
 const BRANDING = {

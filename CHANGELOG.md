@@ -1,5 +1,41 @@
 # Changelog
 
+## 1.3.0 — 2026-11-29
+
+Aspect strength in degrees, dignity in every divisional chart, and charts from the Moon, the Sun or the Karakamsha.
+Nothing changes for code written against 1.2.0.
+
+- `chart.divisional` and `chart.navamsa` take `reference`: `lagna` (default), `moon` (Chandra kundli), `sun`
+  (Surya kundli) or `karakamsha` (the Atmakaraka's navamsa sign; with D1 the Karakamsha chakra, with D9 the
+  Swamsha chakra). Houses are counted from that sign.
+- PDF reports: every North-Indian chart in the Brihad Kundli marks each planet with `*` retrograde, `^` combust,
+  `□` vargottama, `↑` exalted and `↓` debilitated, with a one-line legend under the chart in the report language
+  (all 10 languages). The flags come from the API report data (`combust`, `vargottama`, `dignity`).
+
+Results from the API (server side, so every SDK version gets them):
+
+- Corrected: in `/v1/chart/astro-details`, `birth_panchang.vara` (with `vara_index` and `vara_lord`) is now the Vedic
+  weekday, which runs from sunrise to sunrise. A birth after midnight and before sunrise now gets the previous day's
+  vara. New `civil_vara` and `civil_vara_index` keep the calendar weekday; `sunrise_local` and `ishtakaal` (ghati,
+  pal, vipal and decimal `ghatikas`, time from that sunrise to birth) are added.
+- Corrected: Shadbala Drik Bala and the drishti part of Bhava Bala now use the aspect strength by degrees (sphuta
+  drishti, Brihat Parashara Hora Shastra 26 and 27.19, 27.29) instead of counting by house; `shadbala_version` is
+  `v3_bphs`. Shadbala totals of a chart can move by up to about half a rupa.
+- Corrected: `avakhada.tatva` is the element of the janma rashi (Agni, Prithvi, Vayu, Jal), as shown in the
+  avakhada chakra. It came from a per-nakshatra table before.
+- Corrected: sidereal positions use the true ayanamsa (mean ayanamsa plus nutation), as Swiss Ephemeris' sidereal
+  mode does. Every sidereal longitude moves by up to about 17 arc-seconds; `ayanamsa_value` changes by the same
+  amount, dasha dates by about a day, sankranti times by a few minutes.
+- `/v1/chart/divisional/{varga}` returns the chart symbols for each planet: `is_retro` (Rahu and Ketu always),
+  `is_combust` (as `/v1/chart/combustion`) and `is_vargottama` (same sign in D1 and D9). With `dignity` this is
+  everything a chart needs to mark vakri, ast, vargottama, uchcha and neecha.
+- `chart.aspects` returns `planet_aspects`: for each graha (Sun to Saturn) and every other planet, Rahu and Ketu
+  included, the `angle` in degrees and the sphuta drishti strength as `virupa` (0 to 60) and `strength_pct`,
+  with the special aspects of Mars, Jupiter and Saturn (Brihat Parashara Hora Shastra, chapter 26).
+- `chart.divisional` returns `dignity` for each planet (exalted, debilitated, own_sign, friend, neutral, enemy;
+  in a varga it is judged by sign alone, for D1 it matches `chart.dignity`), and `reference`, `reference_sign`,
+  `lagna_house` for the chart. With `reference="karakamsha"` it also returns `atmakaraka`.
+
 ## 1.2.0 — 2026-11-28
 
 More control over the Western time-lord methods. Nothing changes for code written against 1.1.0.

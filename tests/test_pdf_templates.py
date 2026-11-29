@@ -224,6 +224,41 @@ def test_chart_layout_matches_node() -> None:
         assert _sha256(svg) == chart["sha256"], chart["opts"]
 
 
+def test_chart_symbols_mark_retro_combust_vargottama_and_dignity() -> None:
+    symbols = north_indian_chart.chartSymbols
+    assert symbols({"label": "Sa", "house": 1}) == ""
+    assert (
+        symbols(
+            {"label": "Sa", "house": 1, "retro": True, "vargottama": True, "dignity": "debilitated"}
+        )
+        == "*□↓"
+    )
+    assert symbols({"label": "Me", "house": 1, "combust": True, "dignity": "exalted"}) == "^↑"
+    assert symbols({"label": "Ju", "house": 1, "dignity": "own_sign"}) == ""
+    svg = north_indian_chart.northIndianChartSvg(
+        {
+            "lagnaSignIndex": 4,
+            "planets": [
+                {
+                    "label": "श",
+                    "house": 9,
+                    "retro": True,
+                    "vargottama": True,
+                    "dignity": "debilitated",
+                }
+            ],
+        }
+    )
+    assert '>श<tspan font-size="125%">*□↓</tspan></tspan>' in svg
+
+
+def test_chart_legend_is_escaped_and_empty_without_text() -> None:
+    assert sections.chartLegend(None) == ""
+    assert sections.chartLegend("") == ""
+    assert "* वक्री   ^ अस्त" in sections.chartLegend("* वक्री   ^ अस्त")
+    assert "&lt;b&gt;" in sections.chartLegend("<b>")
+
+
 def test_the_running_header_and_footer_print_in_a_sans_face() -> None:
     sans = "Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif"
     for template in (sections.brihadHeaderTemplate(), sections.brihadFooterTemplate()):

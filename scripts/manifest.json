@@ -1946,6 +1946,12 @@
   ],
   "extras": [
    {
+    "wire": "reference",
+    "type": "string",
+    "required": false,
+    "field": "reference"
+   },
+   {
     "wire": "lang",
     "type": "locale",
     "required": false,
@@ -2029,6 +2035,16 @@
     "kind": "scalar",
     "wires": [
      "house_system"
+    ]
+   },
+   {
+    "name": "reference",
+    "node": "reference",
+    "type": "str",
+    "required": false,
+    "kind": "scalar",
+    "wires": [
+     "reference"
     ]
    },
    {
@@ -3039,6 +3055,12 @@
   "pathParams": [],
   "extras": [
    {
+    "wire": "reference",
+    "type": "string",
+    "required": false,
+    "field": "reference"
+   },
+   {
     "wire": "lang",
     "type": "locale",
     "required": false,
@@ -3114,6 +3136,16 @@
     "kind": "scalar",
     "wires": [
      "house_system"
+    ]
+   },
+   {
+    "name": "reference",
+    "node": "reference",
+    "type": "str",
+    "required": false,
+    "kind": "scalar",
+    "wires": [
+     "reference"
     ]
    },
    {

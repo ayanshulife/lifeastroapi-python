@@ -220,7 +220,8 @@ class Chart:
         lang: Locale | None = None,
         request_options: RequestOptions | None = None,
     ) -> Any:
-        """Vedic graha drishti (planetary aspects) table.
+        """Vedic graha drishti: the houses each planet aspects, and planet_aspects with the angle
+        and strength (virupas) of every graha's aspect on every other planet.
 
         Cost: 10 credits per call.
 
@@ -405,10 +406,13 @@ class Chart:
         tz: str,
         ayanamsa: Ayanamsa | None = None,
         house_system: HouseSystem | None = None,
+        reference: str | None = None,
         lang: Locale | None = None,
         request_options: RequestOptions | None = None,
     ) -> Any:
-        """Any divisional (varga) chart, e.g. D1, D9, D10, D60.
+        """Any divisional (varga) chart, e.g. D1, D9, D10, D60, with each planet's dignity.
+        reference counts the houses from lagna (default), moon, sun or karakamsha (D1: Karakamsha
+        chakra, D9: Swamsha chakra).
 
         Cost: 20 credits per call.
 
@@ -422,6 +426,7 @@ class Chart:
         put(_q, "tz", tz)
         put(_q, "ayanamsa", ayanamsa)
         put(_q, "house_system", house_system)
+        put(_q, "reference", reference)
         put(_q, "lang", lang)
         put(_q, "locale", lang)
         return self._c.request(
@@ -754,10 +759,12 @@ class Chart:
         tz: str,
         ayanamsa: Ayanamsa | None = None,
         house_system: HouseSystem | None = None,
+        reference: str | None = None,
         lang: Locale | None = None,
         request_options: RequestOptions | None = None,
     ) -> Any:
         """Navamsa (D9) divisional chart — convenience alias for divisional('D9').
+        reference=karakamsha gives the Swamsha chakra.
 
         Cost: 20 credits per call.
 
@@ -771,6 +778,7 @@ class Chart:
         put(_q, "tz", tz)
         put(_q, "ayanamsa", ayanamsa)
         put(_q, "house_system", house_system)
+        put(_q, "reference", reference)
         put(_q, "lang", lang)
         put(_q, "locale", lang)
         return self._c.request("/v1/chart/divisional/D9", _q, request_options=request_options)
@@ -1235,7 +1243,8 @@ class AsyncChart:
         lang: Locale | None = None,
         request_options: RequestOptions | None = None,
     ) -> Any:
-        """Vedic graha drishti (planetary aspects) table.
+        """Vedic graha drishti: the houses each planet aspects, and planet_aspects with the angle
+        and strength (virupas) of every graha's aspect on every other planet.
 
         Cost: 10 credits per call.
 
@@ -1420,10 +1429,13 @@ class AsyncChart:
         tz: str,
         ayanamsa: Ayanamsa | None = None,
         house_system: HouseSystem | None = None,
+        reference: str | None = None,
         lang: Locale | None = None,
         request_options: RequestOptions | None = None,
     ) -> Any:
-        """Any divisional (varga) chart, e.g. D1, D9, D10, D60.
+        """Any divisional (varga) chart, e.g. D1, D9, D10, D60, with each planet's dignity.
+        reference counts the houses from lagna (default), moon, sun or karakamsha (D1: Karakamsha
+        chakra, D9: Swamsha chakra).
 
         Cost: 20 credits per call.
 
@@ -1437,6 +1449,7 @@ class AsyncChart:
         put(_q, "tz", tz)
         put(_q, "ayanamsa", ayanamsa)
         put(_q, "house_system", house_system)
+        put(_q, "reference", reference)
         put(_q, "lang", lang)
         put(_q, "locale", lang)
         return await self._c.request(
@@ -1771,10 +1784,12 @@ class AsyncChart:
         tz: str,
         ayanamsa: Ayanamsa | None = None,
         house_system: HouseSystem | None = None,
+        reference: str | None = None,
         lang: Locale | None = None,
         request_options: RequestOptions | None = None,
     ) -> Any:
         """Navamsa (D9) divisional chart — convenience alias for divisional('D9').
+        reference=karakamsha gives the Swamsha chakra.
 
         Cost: 20 credits per call.
 
@@ -1788,6 +1803,7 @@ class AsyncChart:
         put(_q, "tz", tz)
         put(_q, "ayanamsa", ayanamsa)
         put(_q, "house_system", house_system)
+        put(_q, "reference", reference)
         put(_q, "lang", lang)
         put(_q, "locale", lang)
         return await self._c.request("/v1/chart/divisional/D9", _q, request_options=request_options)
