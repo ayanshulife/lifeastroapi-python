@@ -2827,6 +2827,12 @@
     "field": "gender"
    },
    {
+    "wire": "reference",
+    "type": "string",
+    "required": false,
+    "field": "reference"
+   },
+   {
     "wire": "lang",
     "type": "locale",
     "required": false,
@@ -2932,6 +2938,16 @@
     "kind": "scalar",
     "wires": [
      "gender"
+    ]
+   },
+   {
+    "name": "reference",
+    "node": "reference",
+    "type": "str",
+    "required": false,
+    "kind": "scalar",
+    "wires": [
+     "reference"
     ]
    },
    {

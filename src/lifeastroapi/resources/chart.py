@@ -686,6 +686,7 @@ class Chart:
         vargas: str | None = None,
         include: str | None = None,
         gender: str | None = None,
+        reference: str | None = None,
         lang: Locale | None = None,
         request_options: RequestOptions | None = None,
     ) -> Any:
@@ -694,12 +695,15 @@ class Chart:
         ruled, shadbala, avastha and varga placements; houses with sign, lord, SAV bindus, bhava
         bala, occupants and aspecting planets; Jaimini chara karakas; avakhada. vargas: comma
         list (default D9, max 16, D1 rejected). include: shadbala, bhavabala, ashtakvarga,
-        aspects, avastha, karakas, avakhada, yogas or all (default all but yogas). gender narrows
+        aspects, avastha, karakas, avakhada, yogas, varga_charts or all. gender narrows
         Mahabhagya. Ids only, no text: planets sun..ketu, sign_index 0-based (Aries=0), house
         1-based whole-sign from the lagna, nakshatra index 0-based (Ashwini=0). Anything not
         computable is in skipped.
 
         Cost: 50 credits per call.
+
+        Pass ``include="varga_charts"`` and ``vargas="D9,D10"`` for complete charts.
+        Optional ``reference`` selects lagna (default), moon, sun, or karakamsha.
 
         ``GET /v1/chart/kundli-facts``
         """
@@ -714,6 +718,7 @@ class Chart:
         put(_q, "vargas", vargas)
         put(_q, "include", include)
         put(_q, "gender", gender)
+        put(_q, "reference", reference)
         put(_q, "lang", lang)
         put(_q, "locale", lang)
         return self._c.request("/v1/chart/kundli-facts", _q, request_options=request_options)
@@ -1711,6 +1716,7 @@ class AsyncChart:
         vargas: str | None = None,
         include: str | None = None,
         gender: str | None = None,
+        reference: str | None = None,
         lang: Locale | None = None,
         request_options: RequestOptions | None = None,
     ) -> Any:
@@ -1719,12 +1725,15 @@ class AsyncChart:
         ruled, shadbala, avastha and varga placements; houses with sign, lord, SAV bindus, bhava
         bala, occupants and aspecting planets; Jaimini chara karakas; avakhada. vargas: comma
         list (default D9, max 16, D1 rejected). include: shadbala, bhavabala, ashtakvarga,
-        aspects, avastha, karakas, avakhada, yogas or all (default all but yogas). gender narrows
+        aspects, avastha, karakas, avakhada, yogas, varga_charts or all. gender narrows
         Mahabhagya. Ids only, no text: planets sun..ketu, sign_index 0-based (Aries=0), house
         1-based whole-sign from the lagna, nakshatra index 0-based (Ashwini=0). Anything not
         computable is in skipped.
 
         Cost: 50 credits per call.
+
+        Pass ``include="varga_charts"`` and ``vargas="D9,D10"`` for complete charts.
+        Optional ``reference`` selects lagna (default), moon, sun, or karakamsha.
 
         ``GET /v1/chart/kundli-facts``
         """
@@ -1739,6 +1748,7 @@ class AsyncChart:
         put(_q, "vargas", vargas)
         put(_q, "include", include)
         put(_q, "gender", gender)
+        put(_q, "reference", reference)
         put(_q, "lang", lang)
         put(_q, "locale", lang)
         return await self._c.request("/v1/chart/kundli-facts", _q, request_options=request_options)

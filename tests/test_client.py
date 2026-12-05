@@ -55,6 +55,22 @@ def test_builds_an_authenticated_get_and_unwraps_data() -> None:
     assert req.headers["User-Agent"] == f"lifeastroapi-python/{__version__}"
 
 
+def test_kundli_facts_varga_chart_reference() -> None:
+    rec = Recorder(lambda _r: reply({"varga_charts": [{"varga": "D9"}]}))
+    client = make_client(rec)
+    client.chart.kundli_facts(**BIRTH)
+    assert "reference" not in rec.last.url.params
+
+    result = client.chart.kundli_facts(
+        **BIRTH, include="varga_charts", vargas="D9,D10", reference="moon"
+    )
+    assert rec.last.url.path == "/v1/chart/kundli-facts"
+    assert rec.last.url.params["include"] == "varga_charts"
+    assert rec.last.url.params["vargas"] == "D9,D10"
+    assert rec.last.url.params["reference"] == "moon"
+    assert result == {"varga_charts": [{"varga": "D9"}]}
+
+
 def test_returns_the_bare_json_body() -> None:
     body = {"index": 6, "name": "Saptami", "paksha": "Shukla"}
     rec = Recorder(lambda _r: reply(body))

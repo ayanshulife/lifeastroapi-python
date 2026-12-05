@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0
+
+- Kundli Facts supports complete divisional charts with `include=varga_charts` and
+  `vargas=D9,D10`. Set the optional `reference` to `lagna`, `moon`, `sun`, or
+  `karakamsha`. Requests that omit the new option retain the existing default.
+
 ## 1.3.0 — 2026-11-29
 
 Aspect strength in degrees, dignity in every divisional chart, and charts from the Moon, the Sun or the Karakamsha.
